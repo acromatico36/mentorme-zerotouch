@@ -1,0 +1,26 @@
+name: klaviyo
+display: Klaviyo (Email + SMS)
+difficulty: medium
+signup_url: https://www.klaviyo.com/signup
+dashboard_url: https://www.klaviyo.com/settings/account/api-keys
+login_check_selector: "[data-test='nav-account'], a[href*='/dashboard']"
+email_field_selector: "input[type='email'], input[name='email']"
+
+signup_fields:
+  - selector: "input[type='email'], input[name='email']"
+    value: "{email}"
+
+id_path:
+  - goto: "https://www.klaviyo.com/settings/account/api-keys"
+  - wait_for: "code, [data-test='public-api-key'], input[readonly]"
+  - extract_regex: "\\b[A-Z0-9]{6}\\b"
+
+id_format_regex: "^[A-Z0-9]{6,12}$"
+save_to_env: PUBLIC_KLAVIYO_PUBLIC_KEY
+
+human_handoff_triggers:
+  - "text=/check your email|verify your account|captcha|recaptcha/i"
+  - "iframe[src*='recaptcha']"
+
+post_login_wait_for: "[data-test='nav-account'], a[href*='/dashboard']"
+notes: "Signup is mostly bot-friendly but requires email-link verification. After human clicks the verify-email link, bot resumes and grabs the public 6-char company ID."

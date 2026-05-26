@@ -1,0 +1,17 @@
+{
+  "name": "mentorme-zerotouch",
+  "version": "1.0.0",
+  "description": "Auto-grab analytics tracker IDs from GA4, Clarity, Meta, TikTok, Klaviyo, Pinterest, UET, Plausible and POST them into the Ecolosophy admin. CDP-attached so Apple Keychain works.",
+  "author": {
+    "name": "Italo Campilii",
+    "email": "italo@acromatico.com",
+    "url": "https://mentorme.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/acromatico36/mentorme-zerotouch",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/acromatico36/mentorme-zerotouch.git"
+  },
+  "skills": ["."]
+}

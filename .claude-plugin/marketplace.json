@@ -1,0 +1,15 @@
+{
+  "name": "mentorme-zerotouch",
+  "owner": {
+    "name": "MentorMe",
+    "email": "italo@acromatico.com",
+    "url": "https://mentorme.com"
+  },
+  "plugins": [
+    {
+      "name": "mentorme",
+      "source": ".",
+      "description": "ZeroTouch analytics: bot fills the easy fields, pings you for the 2FA hard parts, POSTs IDs to your dashboard."
+    }
+  ]
+}

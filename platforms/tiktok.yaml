@@ -1,0 +1,23 @@
+name: tiktok
+display: TikTok Events Manager
+difficulty: very_hard
+signup_url: https://ads.tiktok.com/i18n/events_manager
+dashboard_url: https://ads.tiktok.com/i18n/events_manager/v2/pixel
+login_check_selector: "[data-testid='user-avatar'], header [class*='avatar']"
+email_field_selector: "input[type='email'], input[name='email']"
+
+id_path:
+  - goto: "https://ads.tiktok.com/i18n/events_manager/v2/pixel"
+  - wait_for: "[data-testid*='pixel-row'], tr[class*='pixel'], a[href*='pixel/edit']"
+  - extract_regex: "[A-Z0-9]{15,30}"
+
+id_format_regex: "^[A-Z0-9]{15,30}$"
+save_to_env: PUBLIC_TIKTOK_PIXEL_ID
+
+human_handoff_triggers:
+  - "text=/verification code|SMS|two-step|captcha|slide to verify/i"
+  - "[class*='captcha']"
+  - "iframe[src*='captcha']"
+
+post_login_wait_for: "[data-testid='user-avatar'], header [class*='avatar']"
+notes: "TikTok requires SMS 2FA and sometimes ID verification. The bot pauses for human; after that walks to the pixel list and grabs the first ID."

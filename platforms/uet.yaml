@@ -1,0 +1,22 @@
+name: uet
+display: Microsoft Advertising UET (Bing + LinkedIn Audience Network)
+difficulty: hard
+signup_url: https://ui.ads.microsoft.com/cc/Account/Setup
+dashboard_url: https://ui.ads.microsoft.com/campaign/vnext/uettag
+login_check_selector: "[data-bi-area='Header'], a[href*='campaign/vnext']"
+email_field_selector: "input[type='email'], input[name='loginfmt']"
+
+id_path:
+  - goto: "https://ui.ads.microsoft.com/campaign/vnext/uettag"
+  - wait_for: "td[class*='tag-id'], [data-testid*='uet-row'], tr"
+  - extract_regex: "\\b\\d{8,12}\\b"
+
+id_format_regex: "^\\d{6,12}$"
+save_to_env: PUBLIC_MICROSOFT_UET_ID
+
+human_handoff_triggers:
+  - "input[name='loginfmt']"
+  - "text=/Approve sign-in|verify your identity|Enter code/i"
+
+post_login_wait_for: "[data-bi-area='Header'], a[href*='campaign/vnext']"
+notes: "Microsoft Ads needs full account setup before UET tags can be made. If no Ads account exists, bot opens the setup wizard and stops."

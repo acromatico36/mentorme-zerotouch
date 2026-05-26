@@ -1,0 +1,30 @@
+name: plausible
+display: Plausible Analytics
+difficulty: easy
+signup_url: https://plausible.io/register
+dashboard_url: https://plausible.io/sites
+login_check_selector: "a[href='/sites'], nav a:has-text('Sites')"
+email_field_selector: "input[type='email'], input[name='user[email]']"
+
+# Plausible is dead simple: the "ID" IS the domain you registered.
+# So after login we just grab the first site's domain text.
+signup_fields:
+  - selector: "input[name='user[email]']"
+    value: "{email}"
+
+id_path:
+  - goto: "https://plausible.io/sites"
+  - wait_for: "[data-domain], a[href^='/'][href*='.']"
+  - extract_attribute:
+      selector: "[data-domain]:first-child, li:first-child a[href*='.']"
+      attribute: "data-domain"
+      fallback_regex: "[a-z0-9.-]+\\.[a-z]{2,}"
+
+id_format_regex: "^[a-z0-9.-]+\\.[a-z]{2,}$"
+save_to_env: PUBLIC_PLAUSIBLE_DOMAIN
+
+human_handoff_triggers:
+  - "text=/captcha|verify your email/i"
+
+post_login_wait_for: "a[href='/sites']"
+notes: "Easiest platform on the list. Signup is bot-friendly. Only catch: email verification link."

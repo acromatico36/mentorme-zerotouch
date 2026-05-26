@@ -1,0 +1,26 @@
+name: clarity
+display: Microsoft Clarity
+difficulty: easy
+signup_url: https://clarity.microsoft.com/signup
+dashboard_url: https://clarity.microsoft.com/projects
+login_check_selector: "[data-testid='project-card'], a[href*='/project/']"
+email_field_selector: "input[type='email']"
+
+id_path:
+  - goto: "https://clarity.microsoft.com/projects"
+  - wait_for: "[data-testid='project-card'] a, a[href*='/projects/']"
+  - click: "[data-testid='project-card']:first-child, a[href*='/projects/']:first-child"
+  - wait_for: "a:has-text('Settings'), [data-testid='settings-link']"
+  - click: "a:has-text('Settings')"
+  - wait_for: "code, [data-testid='project-id']"
+  - extract_regex: "[a-z0-9]{10}"
+
+id_format_regex: "^[a-z0-9]{6,}$"
+save_to_env: PUBLIC_CLARITY_PROJECT_ID
+
+human_handoff_triggers:
+  - "input[name='loginfmt']"
+  - "text=/Enter code|verify your identity|Approve sign-in/i"
+
+post_login_wait_for: "[data-testid='project-card'], a[href*='/projects/']"
+notes: "Microsoft accounts sometimes 2FA. If logged out, opens login and waits for human."

@@ -1,0 +1,22 @@
+name: pinterest
+display: Pinterest Conversions
+difficulty: medium
+signup_url: https://ads.pinterest.com/conversion_tags
+dashboard_url: https://ads.pinterest.com/conversion_tags
+login_check_selector: "[data-test-id='user-menu'], header [aria-label*='avatar']"
+email_field_selector: "input[type='email'], input[name='id']"
+
+id_path:
+  - goto: "https://ads.pinterest.com/conversion_tags"
+  - wait_for: "[data-test-id='tag-row'], tr[class*='tag'], a[href*='conversion_tags/edit']"
+  - extract_regex: "\\b\\d{10,16}\\b"
+
+id_format_regex: "^\\d{10,16}$"
+save_to_env: PUBLIC_PINTEREST_TAG_ID
+
+human_handoff_triggers:
+  - "text=/code we sent|two-factor|verify|captcha/i"
+  - "iframe[src*='captcha']"
+
+post_login_wait_for: "[data-test-id='user-menu']"
+notes: "Pinterest needs a Business account. If account isn't a Business account, bot can't proceed — log the user in to ads.pinterest.com first, then re-run."

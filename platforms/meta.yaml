@@ -1,0 +1,22 @@
+name: meta
+display: Meta Events Manager (Facebook + Instagram Pixel)
+difficulty: very_hard
+signup_url: https://business.facebook.com/events_manager2/list/pixel
+dashboard_url: https://business.facebook.com/events_manager2/list/pixel
+login_check_selector: "[aria-label='Account'], div[role='navigation']"
+email_field_selector: "input[name='email']"
+
+id_path:
+  - goto: "https://business.facebook.com/events_manager2/list/pixel"
+  - wait_for: "[data-testid='dataSource_row'], a[href*='dataset_id'], div[role='row']"
+  - extract_regex: "\\b\\d{15,16}\\b"
+
+id_format_regex: "^\\d{10,20}$"
+save_to_env: PUBLIC_META_PIXEL_ID
+
+human_handoff_triggers:
+  - "text=/Confirm it's you|two-factor|security check|enter the code|recaptcha/i"
+  - "iframe[src*='recaptcha']"
+
+post_login_wait_for: "[data-testid='dataSource_row'], a[href*='dataset_id']"
+notes: "Meta has aggressive bot detection. Best result: human logs in once via Apple Keychain → bot extracts existing pixel ID. Creating a new pixel almost always trips bot detection."

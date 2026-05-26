@@ -1,0 +1,27 @@
+{
+  "brand_name": "Ecolosophy",
+  "dashboard_base_url": "http://localhost:4321",
+  "cdp_endpoint": "http://localhost:9222",
+  "human_handoff_notify": true,
+  "emails": {
+    "_default": "italo@acromatico.com",
+    "ga4": "italo+ga4@acromatico.com",
+    "clarity": "italo+clarity@acromatico.com",
+    "meta": "italo+meta@acromatico.com",
+    "tiktok": "italo+tiktok@acromatico.com",
+    "klaviyo": "italo+klaviyo@acromatico.com",
+    "pinterest": "italo+pinterest@acromatico.com",
+    "uet": "italo+uet@acromatico.com",
+    "plausible": "italo+plausible@acromatico.com"
+  },
+  "platforms_order": [
+    "plausible",
+    "clarity",
+    "klaviyo",
+    "ga4",
+    "meta",
+    "tiktok",
+    "pinterest",
+    "uet"
+  ]
+}

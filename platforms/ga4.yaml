@@ -1,0 +1,27 @@
+name: ga4
+display: Google Analytics 4
+difficulty: hard
+signup_url: https://analytics.google.com/analytics/web/#/provision
+login_check_selector: "a[href*='/p'], a[href*='admin']"
+email_field_selector: "input[type='email']"
+
+# Navigate to the Measurement ID after login.
+id_path:
+  - goto: "https://analytics.google.com/analytics/web/#/a/admin"
+  - wait_for: "a[href*='datastreams'], a:has-text('Data Streams')"
+  - click: "a[href*='datastreams'], a:has-text('Data Streams')"
+  - wait_for: "[class*='stream-row'], [data-test-id*='stream']"
+  - click: "[class*='stream-row']:first-child, [data-test-id*='stream']:first-child"
+  - wait_for: "text=/G-[A-Z0-9]+/"
+  - extract_regex: "G-[A-Z0-9]{6,}"
+
+id_format_regex: "^G-[A-Z0-9]{6,}$"
+save_to_env: PUBLIC_GA4_MEASUREMENT_ID
+
+human_handoff_triggers:
+  - "input[type='tel']"
+  - "text=/2-Step|two-factor|verify it's you|sign in/i"
+  - "[aria-label*='captcha']"
+
+post_login_wait_for: "a[href*='admin'], [data-test-id*='admin']"
+notes: "Google 2FA is mandatory. We pause for the human; after they clear it, we walk to the Data Stream and extract G-XXXXXXXXXX."
